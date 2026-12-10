@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1f2937">
 <meta name="description" content="A 1-12 player life counter for tabletop games.">
 <title>Life Counter</title>
@@ -33,7 +33,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--gray-800);color:
 [hidden]{display:none!important}
 
 /* --- Setup screen --- */
-#setup-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;padding:1rem}
+#setup-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100dvh;padding:max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom))}
 #setup-screen h1{font-size:2.25rem;font-weight:700;margin:0 0 2rem}
 #setup-form{width:100%;max-width:24rem;display:flex;flex-direction:column;gap:1.5rem}
 .field label{display:block;font-size:1.125rem;font-weight:500;color:var(--gray-300);margin-bottom:.5rem}
@@ -47,7 +47,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--gray-800);color:
 #setup-error{margin:1rem 0 0;text-align:center;color:#fecaca;font-size:.9rem;overflow-wrap:anywhere}
 
 /* --- Game screen --- */
-#game-screen{display:grid;height:100vh;width:100vw}
+#game-screen{display:grid;height:100dvh;width:100vw}
 .player-container{display:flex;justify-content:center;align-items:center;height:100%;width:100%;position:relative;container-type:inline-size;transition:transform .3s ease-in-out}
 .life-total{font-size:clamp(3rem,35cqi,8rem);font-weight:900;line-height:1;z-index:10;pointer-events:none;text-shadow:0 0 15px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
 .control-area{position:absolute;top:0;height:100%;width:50%;cursor:pointer;display:flex;align-items:center;padding:0 .75rem;transition:background-color .2s;color:rgba(255,255,255,.5);font-size:clamp(3rem,12vw,7rem);font-weight:700;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.25);touch-action:manipulation;-webkit-user-select:none;user-select:none}

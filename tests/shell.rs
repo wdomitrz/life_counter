@@ -140,6 +140,43 @@ fn the_shell_has_the_structure_and_rust_fills_in_the_board() {
     );
 }
 
+/// A bare `vh` unit is the *large* viewport: on a phone whose URL bar is up it
+/// is taller than the visible screen, so a full-screen `height: 100vh` pushed
+/// the Start button and the whole game grid under the browser chrome. Both
+/// screens are `100dvh` now, and this refuses the bare unit's return. The
+/// style block is stripped of comments first, so prose about the rule cannot
+/// trip it.
+#[test]
+fn the_shell_sizes_screens_by_the_visible_viewport() {
+    let page = shell();
+    let style = page
+        .split_once("<style>")
+        .expect("the shell carries its stylesheet inline")
+        .1
+        .split_once("</style>")
+        .expect("the style block closes")
+        .0;
+    let mut stripped = String::with_capacity(style.len());
+    let mut rest = style;
+    while let Some((head, tail)) = rest.split_once("/*") {
+        stripped.push_str(head);
+        match tail.split_once("*/") {
+            Some((_, after)) => rest = after,
+            None => break,
+        }
+    }
+    stripped.push_str(rest);
+    assert!(
+        !stripped.replace("dvh", "").replace("svh", "").contains("vh"),
+        "a bare vh unit sizes against the large viewport and grows past the \
+         visible screen once the URL bar is up; write dvh (or svh)"
+    );
+    assert!(
+        page.contains("interactive-widget=resizes-content"),
+        "the keyboard must shrink the viewport, not cover the board"
+    );
+}
+
 /// The site is mounted under an arbitrary prefix, so every URL in it is
 /// relative. One build, any subdirectory.
 #[test]
