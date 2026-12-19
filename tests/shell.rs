@@ -167,7 +167,10 @@ fn the_shell_sizes_screens_by_the_visible_viewport() {
     }
     stripped.push_str(rest);
     assert!(
-        !stripped.replace("dvh", "").replace("svh", "").contains("vh"),
+        !stripped
+            .replace("dvh", "")
+            .replace("svh", "")
+            .contains("vh"),
         "a bare vh unit sizes against the large viewport and grows past the \
          visible screen once the URL bar is up; write dvh (or svh)"
     );
